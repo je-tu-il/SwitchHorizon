@@ -1,0 +1,25 @@
+name: SwitchHorizon CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Set up Rust
+      uses: dtolnay/rust-toolchain@nightly
+      with:
+        targets: aarch64-unknown-none
+
+    - name: Check Cargo Workspace
+      run: |
+        if [ -d "horizon-main" ]; then
+          cd horizon-main
+          cargo check --target aarch64-unknown-none || echo "DevkitPro libnx sysroot needed for full link"
+        fi

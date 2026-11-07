@@ -1,0 +1,29 @@
+# Rust & Cargo
+target/
+**/*.rs.bk
+Cargo.lock
+
+# Zig
+.zig-cache/
+.zig-local-cache/
+zig-out/
+
+# Switch Homebrew binaries & packages
+*.nro
+*.elf
+*.nacp
+*.nsp
+*.nca
+hacbrewpack_temp/
+hacbrewpack_backup/
+hacbrewpack_nca/
+hacbrewpack_nsp/
+test_nro/
+
+# IDE & OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+*.log

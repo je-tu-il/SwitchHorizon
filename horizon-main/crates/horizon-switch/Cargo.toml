@@ -1,0 +1,46 @@
+[package]
+name = "horizon-switch"
+version = "0.2.0"
+edition = "2024"
+license = "MIT"
+description = "Native Switch launcher; the Horizon game engine is a separate port"
+autobins = false
+
+[workspace]
+
+[dependencies]
+serde = { version = "1", default-features = false, features = ["derive", "alloc"] }
+serde_json = { version = "1", default-features = false, features = ["alloc"] }
+sha2 = { version = "0.10", default-features = false }
+ab_glyph = { version = "0.2.32", default-features = false, features = ["libm"] }
+
+[target.'cfg(target_os = "horizon")'.dependencies]
+nx = { git = "https://github.com/aarch64-switch-rs/nx", rev = "5e0a67c", optional = true, features = ["services", "applet", "input", "fs", "canvas"] }
+
+[features]
+default = []
+native = ["dep:nx"]
+
+[[bin]]
+name = "horizon-switch"
+path = "src/main.rs"
+required-features = ["native"]
+test = false
+bench = false
+
+[package.metadata.nx.nro]
+icon = "../../packaging/switch/icon.jpg"
+
+[package.metadata.nx.nro.nacp]
+default_name = "Horizon Switch - Launcher"
+default_author = "Horizon Team"
+version = "0.2.0"
+application_id = "0x0100484F52495A00"
+
+[profile.release]
+lto = true
+codegen-units = 1
+
+[[example]]
+name = "preview"
+path = "examples/preview.rs"

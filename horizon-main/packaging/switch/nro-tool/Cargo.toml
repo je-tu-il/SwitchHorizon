@@ -1,0 +1,11 @@
+[package]
+name = "horizon-nro-tool"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[workspace]
+
+[dependencies]
+linkle = { git = "https://github.com/XorTroll/linkle", branch = "npdm" }
+serde_json = "1"

@@ -1,0 +1,19 @@
+# Passed explicitly to engine builds; desktop builds use the upstream libc.
+[patch.crates-io]
+ring = { path = "../third_party/ring-horizon" }
+mio = { path = "../third_party/mio-horizon" }
+getrandom02 = { package = "getrandom", path = "../third_party/getrandom-switch-0.2" }
+wgpu = { path = "../third_party/wgpu-horizon" }
+wgpu-core = { path = "../third_party/wgpu-core-horizon" }
+wgpu-core-deps-windows-linux-android = { path = "../third_party/wgpu-core-deps-horizon" }
+libc = { path = "../third_party/libc-horizon" }
+getrandom03 = { package = "getrandom", path = "../third_party/getrandom-switch-0.3" }
+getrandom04 = { package = "getrandom", path = "../third_party/getrandom-switch-0.4" }
+wgpu-hal = { path = "../third_party/wgpu-hal" }
+naga = { path = "../third_party/naga" }
+libmimalloc-sys = { path = "../third_party/libmimalloc-sys" }
+winit = { path = "../third_party/winit-horizon" }
+raw-window-handle = { path = "../third_party/raw-window-handle-horizon" }
+
+[build]
+target-dir = "../target/switch-engine"

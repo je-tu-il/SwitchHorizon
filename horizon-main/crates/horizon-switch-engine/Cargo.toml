@@ -1,0 +1,49 @@
+[package]
+name = "horizon-switch-engine"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+autobins = false
+
+[workspace]
+
+[features]
+default = []
+game = ["dep:horizon-client"]
+launcher = ["dep:horizon-switch"]
+
+[dependencies]
+horizon-switch-platform = { path = "../horizon-switch-platform" }
+horizon-core = { path = "../horizon-core" }
+horizon-protocol = { path = "../horizon-protocol" }
+horizon-threads = { path = "../horizon-threads", default-features = false }
+horizon-client = { path = "../horizon-client", default-features = false, features = ["system-allocator"], optional = true }
+horizon-switch = { path = "../horizon-switch", optional = true }
+serde_json = "1"
+
+[[bin]]
+name = "horizon-engine"
+path = "src/main.rs"
+required-features = ["game"]
+
+[[bin]]
+name = "horizon-switch-launcher"
+path = "src/launcher_main.rs"
+required-features = ["launcher"]
+
+[[bin]]
+name = "horizon-runtime-probe"
+path = "src/probe.rs"
+
+[profile.release]
+panic = "abort"
+lto = false
+codegen-units = 16
+
+[package.metadata.nx.nro]
+icon = "../../packaging/switch/icon.jpg"
+
+[package.metadata.nx.nro.nacp]
+default_name = "Horizon Minecraft - Switch"
+default_author = "Horizon Team"
+version = "0.1.0"
